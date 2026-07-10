@@ -35,3 +35,12 @@ def print_report(stats: Statistics) -> None:
             reverse=True,
         ):
             print(f"{ip:<20} {count} failed login attempts")
+            
+    print("\n5xx Error Spikes")
+    print("-" * 60)
+    
+    if not stats.error_spikes:
+        print("No significant 5xx error spikes detected.")
+    else:
+        for hour, count in stats.error_spikes:
+            print(f"{hour:<10} {count} server errors")

@@ -15,6 +15,8 @@ class Statistics:
         self.hour_counter = Counter()
         
         self.failed_login_counter = Counter()
+        
+        self.server_errors_by_hour = Counter()
 
         self.client_error_count = 0
         self.server_error_count = 0
@@ -35,6 +37,8 @@ class Statistics:
 
         elif 500 <= entry.status_code < 600:
             self.server_error_count += 1
+            hour = entry.timestamp.strftime("%H:00")
+            self.server_errors_by_hour[hour] += 1
 
         if (
             entry.endpoint == "/login"
@@ -63,4 +67,22 @@ class Statistics:
             (ip, count)
             for ip, count in self.failed_login_counter.items()
             if count >= 10
+        ]
+        
+    @property
+    def error_spikes(self) -> list[tuple[str, int]]:
+        if not self.server_errors_by_hour:
+            return []
+    
+        average = (
+            sum(self.server_errors_by_hour.values())
+            / len(self.server_errors_by_hour)
+        )
+    
+        threshold = average * 2
+    
+        return [
+            (hour, count)
+            for hour, count in sorted(self.server_errors_by_hour.items())
+            if count >= threshold
         ]
