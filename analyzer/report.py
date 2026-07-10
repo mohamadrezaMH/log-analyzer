@@ -1,7 +1,7 @@
 from .statistics import Statistics
 
 
-def print_report(stats: Statistics) -> None:
+def print_report(stats: Statistics, top: int = 10) -> None:
     print("=" * 60)
     print("Log Analysis Report")
     print("=" * 60)
@@ -11,10 +11,10 @@ def print_report(stats: Statistics) -> None:
     print(f"Unique IPs     : {stats.unique_ip_count}")
     print(f"Error Rate     : {stats.error_rate:.2f}%")
 
-    print("\nTop 10 Endpoints")
+    print(f"\nTop {top} Endpoints")
     print("-" * 60)
 
-    for endpoint, count in stats.endpoint_counter.most_common(10):
+    for endpoint, count in stats.endpoint_counter.most_common(top):
         print(f"{endpoint:<30} {count}")
 
     print("\nRequests Per Hour")

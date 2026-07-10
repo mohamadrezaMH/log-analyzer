@@ -1,8 +1,8 @@
-from argparse import ArgumentParser
+from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
 
-def parse_arguments() -> Path:
+def parse_arguments() -> Namespace:
     parser = ArgumentParser(
         description="Analyze Apache access log files."
     )
@@ -13,6 +13,12 @@ def parse_arguments() -> Path:
         help="Path to the access log file"
     )
 
-    args = parser.parse_args()
+    parser.add_argument(
+        "--top",
+        type=int,
+        default=10,
+        metavar="N",
+        help="Number of top endpoints to display (default: 10)"
+    )
 
-    return args.log_file
+    return parser.parse_args()

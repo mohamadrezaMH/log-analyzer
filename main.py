@@ -4,7 +4,9 @@ from analyzer.report import print_report
 
 
 def main() -> None:
-    log_path = parse_arguments()
+    args = parse_arguments()
+
+    log_path = args.log_file
 
     if not log_path.exists():
         print(f"Error: File '{log_path}' does not exist.")
@@ -16,7 +18,7 @@ def main() -> None:
 
     stats = analyze_log(log_path)
 
-    print_report(stats)
+    print_report(stats, top=args.top)
 
 
 if __name__ == "__main__":
