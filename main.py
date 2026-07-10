@@ -15,8 +15,20 @@ def main() -> None:
     if not log_path.is_file():
         print(f"Error: '{log_path}' is not a file.")
         return
+    
+    if (
+        args.start_hour is not None
+        and args.end_hour is not None
+        and args.start_hour > args.end_hour
+    ):
+        print("Error: --start-hour cannot be greater than --end-hour.")
+        return
 
-    stats = analyze_log(log_path)
+    stats = analyze_log(
+        log_path,
+        start_hour=args.start_hour,
+        end_hour=args.end_hour,
+    )
 
     print_report(stats, top=args.top)
 

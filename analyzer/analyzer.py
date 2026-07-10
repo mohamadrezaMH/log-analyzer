@@ -13,7 +13,11 @@ def open_log_file(log_path: Path) -> TextIO:
     return log_path.open("r", encoding="utf-8", errors="replace")
 
 
-def analyze_log(log_path: Path) -> Statistics:
+def analyze_log(
+    log_path: Path,
+    start_hour: int | None = None,
+    end_hour: int | None = None,
+) -> Statistics:
     statistics = Statistics()
 
     with open_log_file(log_path) as file:
@@ -22,6 +26,11 @@ def analyze_log(log_path: Path) -> Statistics:
 
             if entry is None:
                 statistics.malformed_lines += 1
+                continue
+            if start_hour is not None and entry.timestamp.hour < start_hour:
+                continue
+            
+            if end_hour is not None and entry.timestamp.hour > end_hour:
                 continue
 
             statistics.process(entry)
