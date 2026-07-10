@@ -48,12 +48,28 @@ Install development dependencies:
 pip install -r requirements-dev.txt
 ```
 
-## Usage
-
-Run the analyzer:
+### Basic Usage
 
 ```bash
 python main.py access.log
+```
+
+### Analyze a compressed log file
+
+```bash
+python main.py access.log.gz
+```
+
+### Show Top 5 endpoints
+
+```bash
+python main.py access.log --top 5
+```
+
+### Analyze only a specific time range
+
+```bash
+python main.py access.log --start-hour 8 --end-hour 12
 ```
 
 Example:
@@ -66,6 +82,11 @@ Total Requests : 495044
 Malformed Lines: 4956
 Unique IPs     : 4001
 Error Rate     : 10.32%
+
+Performance
+------------------------------------------------------------
+Execution Time : 12.77 seconds
+Processing Rate: 38,769 requests/sec
 ```
 
 ## Running Tests
@@ -89,7 +110,7 @@ python -m pytest
 
 ## Future Improvements
 
-- Support compressed (.gz) log files
-- JSON output
-- Additional CLI options
-- Performance optimizations
+- Export report as JSON
+- Add CSV export support
+- Support additional log formats
+- Add visualization charts
