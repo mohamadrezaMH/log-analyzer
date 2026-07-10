@@ -1,15 +1,16 @@
-from analyzer.parser import parse_line
+from pathlib import Path
+
+from analyzer.analyzer import analyze_log
 
 
-sample = (
-    '62.175.167.52 - - '
-    '[01/Jun/2026:00:00:00 +0000] '
-    '"GET / HTTP/1.1" '
-    '200 8956 '
-    '"-" '
-    '"python-requests/2.31.0"'
-)
+def main():
+    stats = analyze_log(Path("access.log"))
 
-entry = parse_line(sample)
+    print(f"Total Requests : {stats.total_requests}")
+    print(f"Malformed Lines: {stats.malformed_lines}")
+    print(f"Unique IPs     : {len(stats.unique_ips)}")
+    print(f"Error Rate     : {stats.error_rate:.2f}%")
 
-print(entry)
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,46 @@
+from collections import Counter
+
+from .models import LogEntry
+
+
+class Statistics:
+    def __init__(self) -> None:
+        self.total_requests = 0
+        self.malformed_lines = 0
+
+        self.unique_ips = set()
+
+        self.endpoint_counter = Counter()
+
+        self.hour_counter = Counter()
+
+        self.client_error_count = 0
+        self.server_error_count = 0
+
+    def process(self, entry: LogEntry) -> None:
+        self.total_requests += 1
+
+        self.unique_ips.add(entry.ip)
+
+        self.endpoint_counter[entry.endpoint] += 1
+
+        hour = entry.timestamp.strftime("%H:00")
+
+        self.hour_counter[hour] += 1
+
+        if 400 <= entry.status_code < 500:
+            self.client_error_count += 1
+
+        elif 500 <= entry.status_code < 600:
+            self.server_error_count += 1
+
+    @property
+    def error_count(self) -> int:
+        return self.client_error_count + self.server_error_count
+
+    @property
+    def error_rate(self) -> float:
+        if self.total_requests == 0:
+            return 0.0
+
+        return (self.error_count / self.total_requests) * 100
