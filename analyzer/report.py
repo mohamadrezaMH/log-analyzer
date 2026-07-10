@@ -22,3 +22,16 @@ def print_report(stats: Statistics) -> None:
 
     for hour in sorted(stats.hour_counter):
         print(f"{hour} : {stats.hour_counter[hour]}")
+        
+    print("\nSuspicious Login Activity")
+    print("-" * 60)
+    
+    if not stats.suspicious_ips:
+        print("No suspicious login activity detected.")
+    else:
+        for ip, count in sorted(
+            stats.suspicious_ips,
+            key=lambda item: item[1],
+            reverse=True,
+        ):
+            print(f"{ip:<20} {count} failed login attempts")

@@ -13,6 +13,8 @@ class Statistics:
         self.endpoint_counter = Counter()
 
         self.hour_counter = Counter()
+        
+        self.failed_login_counter = Counter()
 
         self.client_error_count = 0
         self.server_error_count = 0
@@ -34,6 +36,12 @@ class Statistics:
         elif 500 <= entry.status_code < 600:
             self.server_error_count += 1
 
+        if (
+            entry.endpoint == "/login"
+            and entry.status_code == 401
+        ):
+            self.failed_login_counter[entry.ip] += 1
+
     @property
     def error_count(self) -> int:
         return self.client_error_count + self.server_error_count
@@ -48,3 +56,11 @@ class Statistics:
     @property
     def unique_ip_count(self) -> int:
         return len(self.unique_ips)
+    
+    @property
+    def suspicious_ips(self):
+        return [
+            (ip, count)
+            for ip, count in self.failed_login_counter.items()
+            if count >= 10
+        ]
