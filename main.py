@@ -1,6 +1,7 @@
 from analyzer.analyzer import analyze_log
 from analyzer.cli import parse_arguments
 from analyzer.report import print_report
+from time import perf_counter
 
 
 def main() -> None:
@@ -23,14 +24,23 @@ def main() -> None:
     ):
         print("Error: --start-hour cannot be greater than --end-hour.")
         return
+    
+    start_time = perf_counter()
 
     stats = analyze_log(
         log_path,
         start_hour=args.start_hour,
         end_hour=args.end_hour,
     )
-
-    print_report(stats, top=args.top)
+    
+    end_time = perf_counter()
+    execution_time = end_time - start_time
+    
+    print_report(
+        stats,
+        top=args.top,
+        execution_time=execution_time,
+    )
 
 
 if __name__ == "__main__":

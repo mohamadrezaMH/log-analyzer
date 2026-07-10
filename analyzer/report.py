@@ -1,7 +1,11 @@
 from .statistics import Statistics
 
 
-def print_report(stats: Statistics, top: int = 10) -> None:
+def print_report(
+    stats: Statistics,
+    top: int = 10,
+    execution_time: float | None = None,
+) -> None:
     print("=" * 60)
     print("Log Analysis Report")
     print("=" * 60)
@@ -44,3 +48,14 @@ def print_report(stats: Statistics, top: int = 10) -> None:
     else:
         for hour, count in stats.error_spikes:
             print(f"{hour:<10} {count} server errors")
+            
+            
+    if execution_time is not None:
+        print("\nPerformance")
+        print("-" * 60)
+    
+        print(f"Execution Time : {execution_time:.2f} seconds")
+    
+        if execution_time > 0:
+            rate = stats.total_requests / execution_time
+            print(f"Processing Rate: {rate:,.0f} requests/sec")
