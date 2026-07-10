@@ -44,3 +44,7 @@ class Statistics:
             return 0.0
 
         return (self.error_count / self.total_requests) * 100
+    
+    @property
+    def unique_ip_count(self) -> int:
+        return len(self.unique_ips)

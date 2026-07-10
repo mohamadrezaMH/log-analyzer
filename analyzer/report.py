@@ -1,0 +1,24 @@
+from .statistics import Statistics
+
+
+def print_report(stats: Statistics) -> None:
+    print("=" * 60)
+    print("Log Analysis Report")
+    print("=" * 60)
+
+    print(f"Total Requests : {stats.total_requests}")
+    print(f"Malformed Lines: {stats.malformed_lines}")
+    print(f"Unique IPs     : {stats.unique_ip_count}")
+    print(f"Error Rate     : {stats.error_rate:.2f}%")
+
+    print("\nTop 10 Endpoints")
+    print("-" * 60)
+
+    for endpoint, count in stats.endpoint_counter.most_common(10):
+        print(f"{endpoint:<30} {count}")
+
+    print("\nRequests Per Hour")
+    print("-" * 60)
+
+    for hour in sorted(stats.hour_counter):
+        print(f"{hour} : {stats.hour_counter[hour]}")
