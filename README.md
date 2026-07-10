@@ -108,6 +108,20 @@ python -m pytest
 - Ignores malformed log lines without stopping execution.
 - Uses `pytest` only for unit testing.
 
+
+
+## Sample Output
+
+### Default Report
+
+![Default Report](assets/report_1.png)
+![Default Report](assets/report_2.png)
+
+### GZip Support
+
+![GZip](assets/gz_1.png)
+![GZip](assets/gz_2.png)
+
 ## Future Improvements
 
 - Export report as JSON
